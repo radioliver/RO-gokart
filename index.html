@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XY-webaruhaz | Informatikai Eszközök</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <img src="logo.png" alt="Logó" class="logo">
+            <h1>XY-webaruhaz</h1>
+        </div>
+
+        <nav>
+            <button onclick="valtas('termekek')">Webáruház</button>
+            <button onclick="valtas('kosar')">
+                Kosár (<span id="db-szamlalo">0</span>)
+            </button>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <section id="termek-szekcio">
+            <div id="termek-lista" class="grid-container"></div>
+        </section>
+
+
+        <section id="kosar-szekcio" style="display:none;">
+
+            <h2>Kosarad tartalma</h2>
+
+            <div id="kosar-elemek"></div>
+
+            <div class="osszesito">
+                <h3>Összesen: 
+                    <span id="vegosszeg">0</span> Ft
+                </h3>
+            </div>
+
+
+            <div class="fizetes-form">
+
+                <h3>Számlázási adatok & Fizetés</h3>
+
+                <form id="rendeles-form">
+
+                    <input type="text" id="vevo-nev" placeholder="Teljes név" required>
+                    <input type="email" id="vevo-email" placeholder="Email cím" required>
+                    <input type="text" id="vevo-cim" placeholder="Számlázási cím" required>
+
+                    <div class="kartya-adatok">
+
+                        <h4>Bankkártyás fizetés (Szimuláció)</h4>
+
+                        <input type="text" placeholder="Kártyaszám (16 számjegy)" maxlength="16" required>
+
+                        <div class="sor">
+                            <input type="text" placeholder="Lejárat (MM/YY)" maxlength="4" required>
+                            <input type="text" placeholder="CVC" maxlength="3" required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="rendeles-btn">
+                        Fizetés és Számla letöltése
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
